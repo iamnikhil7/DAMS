@@ -7,15 +7,15 @@ if (strlen($_SESSION['damsid']==0)) {
 } else {
     if(isset($_POST['submit'])) {
         $eid=$_SESSION['damsid'];
-        $cpassword=md5($_POST['currentpassword']);
-        $newpassword=md5($_POST['newpassword']);
-        $sql ="SELECT ID FROM tbldoctor WHERE ID=:eid AND Password=:cpassword";
+        $cpassword=$_POST['currentpassword'];
+        $newpassword=password_hash($_POST['newpassword'], PASSWORD_DEFAULT);
+        $sql ="SELECT ID, Password FROM tbldoctor WHERE ID=:eid";
         $query= $dbh->prepare($sql);
         $query->bindParam(':eid', $eid, PDO::PARAM_STR);
-        $query->bindParam(':cpassword', $cpassword, PDO::PARAM_STR);
         $query->execute();
+        $row = $query->fetch(PDO::FETCH_OBJ);
 
-        if($query->rowCount() > 0) {
+        if($row && password_verify($cpassword, $row->Password)) {
             $con="UPDATE tbldoctor SET Password=:newpassword WHERE ID=:eid";
             $chngpwd1 = $dbh->prepare($con);
             $chngpwd1->bindParam(':eid', $eid, PDO::PARAM_STR);

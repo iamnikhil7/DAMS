@@ -7,7 +7,7 @@ if(isset($_POST['submit']))
 {
     $email=$_POST['email'];
     $mobile=$_POST['mobile'];
-    $newpassword=md5($_POST['newpassword']);
+    $newpassword=password_hash($_POST['newpassword'], PASSWORD_DEFAULT);
 
     $sql ="SELECT Email FROM tbldoctor WHERE Email=:email and MobileNumber=:mobile";
     $query= $dbh -> prepare($sql);

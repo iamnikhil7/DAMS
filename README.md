@@ -1,51 +1,63 @@
-Doctor Appointment Management System (DAMS) Prototype
+# DAMS: Doctor Appointment Management System (Research Version)
 
-💡 Overview: A Research Tool for Information Efficacy
+A web-based appointment and records system built as the platform for a research study comparing **digital and manual record-keeping in healthcare**. Doctors, patients and staff used the system during the study, and its usage logs, together with validated surveys, provided the data for the analysis.
 
-This project is a functional, full-stack Doctor Appointment Management System (DAMS) prototype designed specifically to conduct comparative research on the efficacy of digital vs. manual record-keeping systems in a healthcare environment.
+**Live demo:** [healthappointmentsystem.page.gd](https://healthappointmentsystem.page.gd/)
 
-Developed as an academic prototype, the system served as a digital benchmark to measure key performance indicators (KPIs) against traditional handwritten processes, directly addressing the systemic data management challenges observed in clinical settings.
+This repository is the extended research version. It grew out of my earlier course project, [Summer-Project-DAMS](https://github.com/iamnikhil7/Summer-Project-DAMS), which was a simpler hospital booking prototype.
 
-🔬 Research Focus & Findings
+## What changed from the course project
 
-The primary goal was not just to build an app, but to generate quantitative data on the advantages of digital systems.
+| | Summer-Project-DAMS (2023) | DAMS, research version (2025) |
+| --- | --- | --- |
+| Purpose | Course project for Sukraraj Tropical Hospital | Platform for a digital vs. manual record-keeping study |
+| Portals | Patient booking and doctor portal | Patient booking, doctor portal and **admin portal** |
+| Accounts | Doctors added by hand | Doctor self-registration and forgot-password flow |
+| Security | MD5 password hashing | Modern password hashing (bcrypt) |
+| Setup | No database file included | Full database file with demo data |
 
-Research Objective: To quantify the differences in efficiency, error rates, and resource utilization between a centralized digital system (this DAMS prototype) and the existing manual (paper-based) approach.
+## Features
 
-Key Findings (Simulated): The prototype demonstrated the capacity to deliver superior outcomes, simulating a 20% reduction in patient waiting times and a 10% improvement in staff productivity compared to the manual process, highlighting the urgent need for digital transformation.
+- **Patients** book appointments by choosing a specialization and doctor, and check their booking status with an appointment number.
+- **Doctors** sign up, log in, and approve, cancel or search appointments from their dashboard.
+- **Admins** manage appointments across doctors and generate reports for any date range.
+- **Data for research:** every appointment is stored in one MySQL database, which makes it easy to extract and compare against paper records.
 
-Pivotal Experience: The project was directly inspired by the lack of effective database management in a clinic (as detailed in my Statement of Purpose), underscoring the real-world impact of efficient information systems.
+## Built with
 
-⚙️ Core Technical Implementation
+PHP (PDO), MySQL, HTML, CSS, Bootstrap and JavaScript.
 
-The DAMS prototype provides a robust, foundational platform for data collection and analysis:
+## Run it locally
 
-Data Collection: Centralized MySQL database serves as a reliable single source of truth for patient records, appointment data, and physician schedules, enabling simple data extraction for analysis.
+1. Install [XAMPP](https://www.apachefriends.org) (Apache, PHP and MySQL).
+2. Copy this folder into `xampp/htdocs/`, for example `htdocs/DAMS`.
+3. Start Apache and MySQL from the XAMPP control panel.
+4. Open [http://localhost/phpmyadmin](http://localhost/phpmyadmin), create a database named `damsmsdb`, and import `damsmsdb.sql`.
+5. Visit [http://localhost/DAMS](http://localhost/DAMS).
 
-System Architecture: Developed using Core PHP, HTML, CSS, and JavaScript, ensuring a clean, auditable environment suitable for academic evaluation.
+**Demo logins** (change them before any real use):
 
-Functionality: Includes secure administrative panels for staff, streamlined digital patient registration, and digital prescription generation.
+| Portal | Email | Password |
+| --- | --- | --- |
+| Admin | admin@dams.com | Admin@123 |
+| Doctor | pra@gmail.com | Doctor@123 |
 
-🚀 Access and Setup
+Database settings are in `includes/dbconnection.php`, `doctor/includes/dbconnection.php` and `admin/includes/dbconnection.php`. They default to a local MySQL user `root` with no password.
 
-This system is fully documented and can be viewed or installed locally for evaluation.
+## Put it online
 
-Live Demonstration: https://healthappointmentsystem.page.gd/
+Any PHP and MySQL host works, for example InfinityFree (used for the live demo):
 
-Repository: https://github.com/iamnikhil7/DAMS.git 
+1. Create a hosting account and a MySQL database.
+2. Upload the project files to the `htdocs` folder with the host's file manager or FTP.
+3. Import `damsmsdb.sql` with the host's phpMyAdmin.
+4. Update the three `dbconnection.php` files with the host's database name, user and password.
 
-Local Setup: The system is runnable via a standard XAMPP/Apache/MySQL environment. (Full setup instructions are available in the repository documentation.)
+## Research
 
-🔗 Technical Documentation
+The study compared this system with paper-based record-keeping, using system usage logs and validated surveys from doctors, patients and staff. It was supervised by Dr. Sushma Dahal, and a manuscript has been submitted to the *Journal of Karnali Academy of Science*.
 
-Abstract/Technical Report: https://drive.google.com/file/d/1Jk5E3ZWsAZVKpZ8Cjw0qMhsU9PHi8yR9/view?usp=sharing
+## Author
 
-✒️ Author
-
-Nikhil Khanal
-
-Project Role: Researcher, System Architect, Full-Stack Developer
-
-Contact: nikhilkhanal2001@gmail.com
-
-LinkedIn: www.linkedin.com/in/iamnikhil7
+**Nikhil Khanal**: research, system design and full-stack development
+[LinkedIn](https://www.linkedin.com/in/iamnikhilkhanal7) | [GitHub](https://github.com/iamnikhil7)

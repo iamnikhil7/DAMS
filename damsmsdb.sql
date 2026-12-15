@@ -76,13 +76,34 @@ CREATE TABLE `tbldoctor` (
 
 --
 -- Dumping data for table `tbldoctor`
+-- Demo doctor logins use the password: Doctor@123
 --
 
 INSERT INTO `tbldoctor` (`ID`, `FullName`, `MobileNumber`, `Email`, `Specialization`, `Password`, `CreationDate`) VALUES
-(1, 'Dr. Anusakha Singh', 9787979798, 'anu@gmail.com', '1', 'f925916e2754e5e03f75dd58a5733251', '2022-11-09 15:01:11'),
-(2, 'Dr. Pradeep Chauhan', 6464654646, 'pra@gmail.com', '2', '202cb962ac59075b964b07152d234b70', '2022-11-09 15:01:59'),
-(3, 'Garima Singh', 14253625, 'gs123@test.com', '7', 'f925916e2754e5e03f75dd58a5733251', '2022-11-11 01:28:44'),
-(4, 'Shiv Kumar Singh', 1231231230, 'skmr123@test.com', '4', 'f925916e2754e5e03f75dd58a5733251', '2022-11-11 01:54:44');
+(1, 'Dr. Anusakha Singh', 9787979798, 'anu@gmail.com', '1', '$2y$10$xM07ioafAMhcaP58Y4oY6O0IPyFZTalY.t830AIvsKonufTOWcQ5W', '2022-11-09 15:01:11'),
+(2, 'Dr. Pradeep Chauhan', 6464654646, 'pra@gmail.com', '2', '$2y$10$xM07ioafAMhcaP58Y4oY6O0IPyFZTalY.t830AIvsKonufTOWcQ5W', '2022-11-09 15:01:59'),
+(3, 'Garima Singh', 14253625, 'gs123@test.com', '7', '$2y$10$xM07ioafAMhcaP58Y4oY6O0IPyFZTalY.t830AIvsKonufTOWcQ5W', '2022-11-11 01:28:44'),
+(4, 'Shiv Kumar Singh', 1231231230, 'skmr123@test.com', '4', '$2y$10$xM07ioafAMhcaP58Y4oY6O0IPyFZTalY.t830AIvsKonufTOWcQ5W', '2022-11-11 01:54:44');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbladmin`
+-- Demo admin login: admin@dams.com / Admin@123 (change it after first login)
+--
+
+CREATE TABLE `tbladmin` (
+  `ID` int(5) NOT NULL AUTO_INCREMENT,
+  `AdminName` varchar(250) DEFAULT NULL,
+  `Email` varchar(250) NOT NULL,
+  `Password` varchar(255) NOT NULL,
+  `CreationDate` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `Email` (`Email`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+INSERT INTO `tbladmin` (`AdminName`, `Email`, `Password`) VALUES
+('Admin', 'admin@dams.com', '$2y$10$jjAG6WCIoTnraGPmy5uzWOe6B5J0I0mDG4YU59nSd8gT54QjdKIMu');
 
 -- --------------------------------------------------------
 
