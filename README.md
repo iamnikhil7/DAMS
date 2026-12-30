@@ -4,7 +4,7 @@ A web-based appointment and records system built as the platform for a research 
 
 **Live demo:** [healthappointmentsystem.page.gd](https://healthappointmentsystem.page.gd/)
 
-This repository is the extended research version. It grew out of my earlier course project, [Summer-Project-DAMS](https://github.com/iamnikhil7/Summer-Project-DAMS), which was a simpler hospital booking prototype.
+This repository is the extended research version. It grew out of my earlier course project, Summer-Project-DAMS, a simpler hospital booking prototype.
 
 ## What changed from the course project
 
